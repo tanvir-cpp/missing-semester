@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-section">
+      <h3>Missing Semester</h3>
+      <p>
+        Bridging the gap between academic CS and real-world engineering skills.
+      </p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        {{ range .Site.Menus.main }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Community</h4>
+      <ul>
+        <li>
+          <a href="{{ .Site.Params.githubRepo }}" target="_blank" rel="noopener"
+            >GitHub</a
+          >
+        </li>
+        <li><a href="/discussions/">Discussions</a></li>
+        <li><a href="/index.xml">RSS Feed</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>
+        &copy; {{ now.Year }} Missing Semester Community. Built with
+        <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a>.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,75 @@
+{{ define "main" }}
+<div class="discussions-page">
+  <header class="page-header">
+    <h1>Community Discussions</h1>
+    <p>
+      Ask questions, share knowledge, and connect with fellow developers.
+      Discussions are powered by
+      <a href="https://giscus.app" target="_blank" rel="noopener">Giscus</a>
+      (GitHub Discussions).
+    </p>
+  </header>
+
+  <div class="discussions-info">
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon">💬</div>
+        <h3>Ask a Question</h3>
+        <p>
+          Stuck on a problem? The community is here to help. Post your question
+          below.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💡</div>
+        <h3>Share Knowledge</h3>
+        <p>Found a cool trick or useful tool? Share it with the community.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🤝</div>
+        <h3>Collaborate</h3>
+        <p>
+          Find study partners, project collaborators, or just chat about tech.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="discussions-guidelines">
+    <h2>Community Guidelines</h2>
+    <ul>
+      <li>
+        <strong>Be respectful</strong> — Everyone is here to learn. Treat others
+        with kindness.
+      </li>
+      <li>
+        <strong>Search first</strong> — Your question may have been answered
+        already.
+      </li>
+      <li>
+        <strong>Be specific</strong> — Include relevant code, error messages,
+        and context.
+      </li>
+      <li>
+        <strong>Give back</strong> — Help others when you can. Teaching
+        reinforces learning.
+      </li>
+    </ul>
+  </div>
+
+  <section class="discussions-embed">
+    <h2>Join the Conversation</h2>
+    <p class="discussions-note">
+      Sign in with your GitHub account to participate. All discussions are
+      synced with our
+      <a
+        href="{{ .Site.Params.githubRepo }}/discussions"
+        target="_blank"
+        rel="noopener"
+        >GitHub Discussions</a
+      >.
+    </p>
+    {{ partial "giscus.html" . }}
+  </section>
+</div>
+{{ end }}

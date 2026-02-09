@@ -1,0 +1,60 @@
+baseURL = "https://missing-semester.dev/"
+languageCode = "en-us"
+title = "Missing Semester | Dev Community"
+
+[pagination]
+  pagerSize = 10
+enableRobotsTXT = true
+enableEmoji = true
+
+[params]
+  description = "A dev community bridging the gap between academic CS and real-world engineering skills."
+  author = "Missing Semester Community"
+  githubRepo = "https://github.com/tanvir-cpp/missing-semester"
+  # Giscus config for discussions (GitHub Discussions integration)
+  [params.giscus]
+    repo = "tanvir-cpp/missing-semester"
+    repoId = "R_kgDORLy3Hg"
+    category = "General"
+    categoryId = "DIC_kwDORLy3Hs4C2EhE"
+    mapping = "pathname"
+    strict = "0"
+    reactionsEnabled = "1"
+    emitMetadata = "0"
+    inputPosition = "bottom"
+    theme = "preferred_color_scheme"
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
+    lineNos = true
+    lineNumbersInTable = true
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  author = "authors"
+
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "Blog"
+    url = "/blog/"
+    weight = 2
+  [[menu.main]]
+    name = "Discussions"
+    url = "/discussions/"
+    weight = 3
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 4

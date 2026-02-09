@@ -1,0 +1,40 @@
+{{ define "main" }}
+<div class="blog-list">
+  <header class="page-header">
+    <h1>Blog</h1>
+    <p>Articles, tutorials, and insights from the Missing Semester community.</p>
+  </header>
+
+  <!-- Tags filter -->
+  {{ $allTags := .Site.Taxonomies.tags }}
+  {{ if $allTags }}
+  <div class="tags-filter">
+    <span class="filter-label">Filter by topic:</span>
+    {{ range $name, $taxonomy := $allTags }}
+      <a href="{{ "/tags/" | relURL }}{{ $name | urlize }}/" class="tag">{{ $name }} ({{ len $taxonomy }})</a>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <div class="posts-list">
+    {{ range .Paginator.Pages }}
+    <article class="post-card">
+      <div class="post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        {{ with .Params.author }}<span class="author">{{ . }}</span>{{ end }}
+        {{ with .Params.tags }}
+          {{ range first 3 . }}
+            <span class="tag">{{ . }}</span>
+          {{ end }}
+        {{ end }}
+      </div>
+      <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Summary | truncate 200 }}</p>
+      <a href="{{ .Permalink }}" class="read-more">Read more →</a>
+    </article>
+    {{ end }}
+  </div>
+
+  {{ template "_internal/pagination.html" . }}
+</div>
+{{ end }}

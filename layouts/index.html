@@ -1,0 +1,96 @@
+{{ define "main" }}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">The <span class="highlight">Missing Semester</span> of Your CS Education</h1>
+    <p class="hero-subtitle">A dev community bridging the gap between academic CS and real-world engineering skills. Master the tools and practices that classes don't teach.</p>
+    <div class="hero-actions">
+      <a href="/blog/" class="btn btn-primary">Read Articles</a>
+      <a href="/discussions/" class="btn btn-secondary">Join Discussions</a>
+    </div>
+  </div>
+  <div class="hero-graphic">
+    <pre class="terminal-art"><code><span class="prompt">$</span> git commit -m "start learning"
+<span class="prompt">$</span> vim ~/.missing-semester
+<span class="prompt">$</span> chmod +x your_career.sh
+<span class="prompt">$</span> ./your_career.sh
+<span class="output">🚀 Welcome to Missing Semester!</span></code></pre>
+  </div>
+</section>
+
+<!-- Topics Grid -->
+<section class="topics-section">
+  <h2 class="section-title">What You'll Learn</h2>
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">⌨️</div>
+      <h3>Shell & Scripting</h3>
+      <p>Master the command line, Bash scripting, and terminal workflows that power modern development.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔀</div>
+      <h3>Version Control</h3>
+      <p>Go beyond basic Git. Learn branching strategies, rebasing, bisect, and collaborative workflows.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📝</div>
+      <h3>Text Editors</h3>
+      <p>Become proficient in Vim, VS Code, or your editor of choice. Edit at the speed of thought.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🐛</div>
+      <h3>Debugging & Profiling</h3>
+      <p>Learn systematic debugging, profiling tools, and performance optimization techniques.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔐</div>
+      <h3>Security & Cryptography</h3>
+      <p>Understand encryption, hashing, SSH keys, and security best practices for developers.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🐳</div>
+      <h3>Containers & DevOps</h3>
+      <p>Docker, CI/CD pipelines, infrastructure as code, and modern deployment practices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Latest Posts -->
+<section class="latest-posts">
+  <h2 class="section-title">Latest from the Blog</h2>
+  <div class="posts-grid">
+    {{ range first 6 (where .Site.RegularPages "Section" "blog") }}
+    <article class="post-card">
+      <div class="post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        {{ with .Params.tags }}
+          {{ range first 2 . }}
+            <span class="tag">{{ . }}</span>
+          {{ end }}
+        {{ end }}
+      </div>
+      <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Summary | truncate 120 }}</p>
+      <a href="{{ .Permalink }}" class="read-more">Read more →</a>
+    </article>
+    {{ else }}
+    <p class="no-content">No posts yet. Check back soon!</p>
+    {{ end }}
+  </div>
+  {{ if gt (len (where .Site.RegularPages "Section" "blog")) 6 }}
+  <div class="section-action">
+    <a href="/blog/" class="btn btn-secondary">View All Posts</a>
+  </div>
+  {{ end }}
+</section>
+
+<!-- Community CTA -->
+<section class="community-cta">
+  <h2>Join the Community</h2>
+  <p>Share knowledge, ask questions, and connect with developers who believe in learning the fundamentals.</p>
+  <div class="cta-actions">
+    <a href="/discussions/" class="btn btn-primary">Start a Discussion</a>
+    <a href="{{ .Site.Params.githubRepo }}" class="btn btn-secondary" target="_blank" rel="noopener">Contribute on GitHub</a>
+  </div>
+</section>
+{{ end }}

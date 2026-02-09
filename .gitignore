@@ -1,0 +1,13 @@
+# Hugo build output
+public/
+resources/_gen/
+
+# Hugo binary (local install)
+bin/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Hugo lock file
+.hugo_build.lock

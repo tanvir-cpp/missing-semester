@@ -1,0 +1,46 @@
+{{ define "main" }}
+<article class="blog-post">
+  <header class="post-header">
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ with .Params.author }}<span class="author">by {{ . }}</span>{{ end }}
+      {{ with .Params.readingTime }}<span class="reading-time">{{ . }} min read</span>{{ end }}
+    </div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.tags }}
+    <div class="post-tags">
+      {{ range . }}
+        <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  <footer class="post-footer">
+    <div class="post-nav">
+      {{ with .PrevInSection }}
+        <a href="{{ .Permalink }}" class="post-nav-link prev">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+      {{ with .NextInSection }}
+        <a href="{{ .Permalink }}" class="post-nav-link next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+
+    <!-- Giscus comments -->
+    <section class="comments-section">
+      <h2>Discussion</h2>
+      {{ partial "giscus.html" . }}
+    </section>
+  </footer>
+</article>
+{{ end }}
